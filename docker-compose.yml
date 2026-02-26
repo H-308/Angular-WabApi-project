@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ./Project-Sale/server
+      dockerfile: Dockerfile
+    container_name: api
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+    ports:
+      - "5000:8080"
+    networks:
+      - fullstack-network
+    restart: unless-stopped
+    # Uncomment if using SQL Server in a container (optional)
+    # depends_on:
+    #   - sqlserver
+    # environment:
+    #   - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=ChineseSaleDB;User Id=sa;Password=YourPassword@123;TrustServerCertificate=True;
+
+  client:
+    build:
+      context: ./angular-project
+      dockerfile: Dockerfile
+    container_name: client
+    ports:
+      - "4200:80"
+    networks:
+      - fullstack-network
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  # Optional: SQL Server service (uncomment if needed)
+  # sqlserver:
+  #   image: mcr.microsoft.com/mssql/server:2022-latest
+  #   environment:
+  #     SA_PASSWORD: "YourPassword@123"
+  #     ACCEPT_EULA: "Y"
+  #   ports:
+  #     - "1433:1433"
+  #   networks:
+  #     - fullstack-network
+  #   volumes:
+  #     - sqlserver-data:/var/opt/mssql
+  #   restart: unless-stopped
+
+networks:
+  fullstack-network:
+    driver: bridge
+
+
+# Optional: Named volume for SQL Server data persistence
+# volumes:
+#   sqlserver-data:

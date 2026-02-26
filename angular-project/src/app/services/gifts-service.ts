@@ -2,6 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Gift } from '../models/giftModel';
 import { GiftDTO } from '../models/Dto/giftDto';
+import { ApiConfigService } from './api-config.service';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,11 @@ import { GiftDTO } from '../models/Dto/giftDto';
 export class GiftsService {
   
   httpClient: HttpClient = inject(HttpClient);
-  BASE_URL: string = 'https://localhost:7253/api/gift';
+  apiConfig: ApiConfigService = inject(ApiConfigService);
+
+  get BASE_URL(): string {
+    return this.apiConfig.getEndpoint('/api/gift');
+  }
 
   getAuthHeader() {
     const token = localStorage.getItem('authToken') || '';

@@ -1,6 +1,7 @@
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { AuthService } from './auth-service';
+import { ApiConfigService } from './api-config.service';
 import { UserDTO } from '../models/Dto/userDto';
 import { Gift } from '../models/giftModel';
 import { EMPTY, of } from 'rxjs';
@@ -11,8 +12,12 @@ import { EMPTY, of } from 'rxjs';
 
 export class CustomerService {
   httpClient: HttpClient = inject(HttpClient);
-  BASE_URL: string = 'https://localhost:7253/api/customer';
+  apiConfig: ApiConfigService = inject(ApiConfigService);
   auth = inject(AuthService);
+
+  get BASE_URL(): string {
+    return this.apiConfig.getEndpoint('/api/customer');
+  }
 
   registerCustomer(customerData: UserDTO) {
     return this.httpClient.post<any>(this.BASE_URL + '/register', customerData);
