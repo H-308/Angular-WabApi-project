@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { jwtDecode } from 'jwt-decode';
 import { of } from 'rxjs';
 import { tap, map, catchError } from 'rxjs/operators';
+import { ApiConfigService } from './api-config.service';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,11 @@ import { tap, map, catchError } from 'rxjs/operators';
 
 export class AuthService {
   httpClient: HttpClient = inject(HttpClient);
-  BASE_URL: string = 'https://localhost:7253/api/auth';
+  apiConfig: ApiConfigService = inject(ApiConfigService);
+
+  get BASE_URL(): string {
+    return this.apiConfig.getEndpoint('/api/auth');
+  }
 
   isLoggedIn: boolean = false;
 

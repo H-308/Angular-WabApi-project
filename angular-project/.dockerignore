@@ -1,0 +1,15 @@
+node_modules
+npm-debug.log
+dist
+.git
+.gitignore
+.angular
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+coverage
+e2e
+src/**/*.spec.ts

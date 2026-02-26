@@ -2,13 +2,18 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Donor } from '../models/donorModel';
 import { DonorDTO } from '../models/Dto/donorDto';
+import { ApiConfigService } from './api-config.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DonorService {
   httpClient: HttpClient = inject(HttpClient);
-  BASE_URL: string = 'https://localhost:7253/api/donor';
+  apiConfig: ApiConfigService = inject(ApiConfigService);
+
+  get BASE_URL(): string {
+    return this.apiConfig.getEndpoint('/api/donor');
+  }
 
   getAuthHeader() {
     const token = localStorage.getItem('authToken') || '';

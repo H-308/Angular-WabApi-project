@@ -90,9 +90,14 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowAngularApp",
         policy =>
         {
-            policy.WithOrigins("http://localhost:4200", "https://localhost:7253") // הכתובת של האנגולר שלך
-                  .AllowAnyHeader()                   // חשוב מאוד כדי לאפשר שליחת טוקן בהמשך
-                  .AllowAnyMethod();                  // מאפשר GET, POST וכו'
+            policy.WithOrigins(
+                "http://localhost:4200",       // Development
+                "https://localhost:7253",      // Development HTTPS
+                "http://client",               // Docker Compose service name
+                "http://client:80"             // Docker Compose service with port
+            )
+                  .AllowAnyHeader()            // Allow any header
+                  .AllowAnyMethod();           // Allow any method (GET, POST, etc.)
         });
 });
 

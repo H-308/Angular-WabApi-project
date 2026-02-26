@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Ticket } from '../models/ticketModel';
 import { Gift } from '../models/giftModel';
 import { UserDTO } from '../models/Dto/userDto';
+import { ApiConfigService } from './api-config.service';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,11 @@ import { UserDTO } from '../models/Dto/userDto';
 export class PurchaseService {
 
   httpClient: HttpClient = inject(HttpClient);
-  BASE_URL: string = 'https://localhost:7253/api/purchases';
+  apiConfig: ApiConfigService = inject(ApiConfigService);
+
+  get BASE_URL(): string {
+    return this.apiConfig.getEndpoint('/api/purchases');
+  }
 
   getAuthHeader() {
     const token = localStorage.getItem('authToken') || '';

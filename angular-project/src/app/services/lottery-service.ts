@@ -1,13 +1,18 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Ticket } from '../models/ticketModel';
+import { ApiConfigService } from './api-config.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LotteryService {
   httpClient: HttpClient = inject(HttpClient);
-  BASE_URL: string = 'https://localhost:7253/api/lottery';
+  apiConfig: ApiConfigService = inject(ApiConfigService);
+
+  get BASE_URL(): string {
+    return this.apiConfig.getEndpoint('/api/lottery');
+  }
 
   getAuthHeader(): HttpHeaders {
     const token = localStorage.getItem('authToken');
